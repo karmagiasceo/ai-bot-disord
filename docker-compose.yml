@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  boar-bot:
+    build: .
+    container_name: gemini-voice-boar
+    restart: always
+    env_file:
+      - .env
+    # Если будешь писать логи в файлы, можно примонтировать папку
+    # volumes:
+    #   - ./logs:/app/logs

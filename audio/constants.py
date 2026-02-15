@@ -1,0 +1,22 @@
+"""
+Аудио-константы проекта.
+"""
+
+# Discord voice
+DISCORD_SAMPLE_RATE = 48000
+DISCORD_CHANNELS = 2  # stereo
+DISCORD_SAMPLE_WIDTH = 2  # int16 = 2 bytes
+
+# Gemini input
+GEMINI_INPUT_SAMPLE_RATE = 16000
+GEMINI_OUTPUT_SAMPLE_RATE = 24000
+GEMINI_CHANNELS = 1  # mono
+
+# Discord frame (20ms @ 48kHz stereo 16bit)
+DISCORD_FRAME_DURATION_MS = 20
+DISCORD_FRAME_SIZE = int(
+    DISCORD_SAMPLE_RATE
+    * DISCORD_CHANNELS
+    * DISCORD_SAMPLE_WIDTH
+    * (DISCORD_FRAME_DURATION_MS / 1000)
+)
